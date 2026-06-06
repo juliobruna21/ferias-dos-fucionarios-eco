@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#075c2f">
+  <title>Eco Park Ferias - Login</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="login-view">
+      <div id="loginBrandPanel" class="brand-panel">
+        <div id="loginLogoPreview" class="sun-mark" aria-hidden="true">☀</div>
+        <div>
+          <p id="loginCompany" class="eyebrow">Eco Park Sao Joaquim</p>
+          <h1 id="loginTitle">Controle de Ferias</h1>
+          <p id="loginLead" class="lead">Organizacao profissional para periodos de ferias, retornos e ajustes da equipe.</p>
+          <div class="login-badges" aria-label="Destaques do sistema">
+            <span>Escala anual</span>
+            <span>Acesso por perfil</span>
+            <span>Dados centralizados</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-card" autocomplete="off">
+        <div class="login-heading">
+          <p id="loginCardEyebrow" class="eyebrow">Acesso restrito</p>
+          <h2 id="loginCardTitle">Entrar no painel</h2>
+          <p id="loginCardText" class="meta">Use seu usuario e senha autorizados para abrir o sistema.</p>
+        </div>
+        <label>
+          Usuario
+          <input id="username" name="username" type="text" required placeholder="Digite seu login">
+        </label>
+        <label>
+          Senha
+          <input id="password" name="password" type="password" required placeholder="Digite sua senha">
+        </label>
+        <button type="submit">Entrar</button>
+        <p id="loginError" class="error-message" role="alert"></p>
+      </form>
+    </section>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Eco Park Controle de Ferias",
+  "short_name": "Ferias Eco",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#075c2f",
+  "theme_color": "#075c2f",
+  "lang": "pt-BR",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

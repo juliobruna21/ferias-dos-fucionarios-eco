@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#075c2f">
+  <title>Eco Park Ferias - Painel</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell app-page">
+    <section id="appView" class="app-view">
+      <header class="topbar">
+        <div class="brand-row">
+          <div id="logoPreview" class="logo-preview">☀</div>
+          <div>
+            <p id="companyName" class="eyebrow">Eco Park Sao Joaquim</p>
+            <h2 id="panelPageTitle">Mapa de ferias</h2>
+          </div>
+        </div>
+        <button id="logoutBtn" class="icon-button" title="Sair" type="button">Sair</button>
+      </header>
+
+      <section id="banner" class="hero-banner">
+        <div>
+          <p id="userRole" class="pill">Acesso</p>
+          <h3 id="bannerTitle">Equipe organizada, ferias sem surpresa.</h3>
+          <p id="bannerText">Cadastre funcionarios, acompanhe periodos e ajuste datas quando a operacao precisar.</p>
+        </div>
+      </section>
+
+      <section class="quick-actions" aria-label="Acoes rapidas">
+        <button class="secondary" data-tab="employees" type="button">Novo funcionario</button>
+        <button class="secondary" data-tab="calendar" type="button">Ver calendario</button>
+        <button id="refreshBtn" class="secondary" type="button">Atualizar dados</button>
+      </section>
+
+      <section class="summary-grid" aria-label="Resumo das ferias">
+        <article class="summary-card">
+          <span>Funcionarios</span>
+          <strong id="totalEmployees">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Ferias neste mes</span>
+          <strong id="currentMonthVacations">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Proximas ferias</span>
+          <strong id="nextVacation">--</strong>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Navegacao do aplicativo">
+        <button class="tab active" data-tab="calendar" type="button">Calendario</button>
+        <button class="tab" data-tab="employees" type="button">Funcionarios</button>
+        <button id="settingsTab" class="tab" data-tab="settings" type="button">Personalizar</button>
+      </nav>
+
+      <section id="calendarPanel" class="panel active">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Ano atual</p>
+            <h3 id="yearTitle"></h3>
+          </div>
+          <button id="seedBtn" class="secondary" type="button">Exemplo</button>
+        </div>
+        <div id="monthGrid" class="month-grid"></div>
+      </section>
+
+      <section id="employeesPanel" class="panel">
+        <div class="list-toolbar">
+          <label>
+            Buscar funcionario
+            <input id="employeeSearch" type="search" placeholder="Digite um nome ou mes">
+          </label>
+          <button id="exportBtn" class="secondary" type="button">Exportar backup</button>
+        </div>
+
+        <form id="employeeForm" class="employee-form">
+          <input type="hidden" id="employeeId">
+          <label>
+            Nome do funcionario
+            <input id="employeeName" type="text" required placeholder="Ex.: Maria Souza">
+          </label>
+          <label>
+            Data que entrou
+            <input id="hireDate" type="date" required>
+          </label>
+          <label>
+            Inicio das ferias
+            <input id="vacationStart" type="date" required>
+          </label>
+          <label>
+            Volta ao trabalho
+            <input id="vacationEnd" type="date" required>
+          </label>
+          <label>
+            Observacao
+            <input id="notes" type="text" placeholder="Opcional">
+          </label>
+          <div class="form-actions">
+            <button id="cancelEditBtn" class="secondary" type="button">Limpar</button>
+            <button id="saveEmployeeBtn" type="submit">Salvar</button>
+          </div>
+        </form>
+        <div id="employeeList" class="employee-list"></div>
+      </section>
+
+      <section id="settingsPanel" class="panel">
+        <form id="settingsForm" class="settings-form">
+          <div class="settings-section">
+            <p class="eyebrow">Pagina de login</p>
+            <h3>Personalizacao da entrada</h3>
+          </div>
+          <label>
+            Nome da empresa no login
+            <input id="settingLoginCompany" type="text" maxlength="50">
+          </label>
+          <label>
+            Titulo grande do login
+            <input id="settingLoginTitle" type="text" maxlength="70">
+          </label>
+          <label>
+            Texto do login
+            <textarea id="settingLoginLead" rows="3" maxlength="180"></textarea>
+          </label>
+          <label>
+            Chamada do card de login
+            <input id="settingLoginCardTitle" type="text" maxlength="50">
+          </label>
+          <label>
+            Texto do card de login
+            <input id="settingLoginCardText" type="text" maxlength="120">
+          </label>
+          <label>
+            Imagem de fundo do login
+            <select id="settingLoginImage">
+              <option value="assets/banner-contratando.jpeg">Contratando</option>
+              <option value="assets/banner-eco-park.jpeg">Hotel Eco Park</option>
+              <option value="assets/banner-namorados.jpeg">Dia dos Namorados</option>
+            </select>
+          </label>
+          <label>
+            Carregar fundo proprio do login
+            <input id="customLoginFile" type="file" accept="image/*">
+          </label>
+
+          <div class="settings-section">
+            <p class="eyebrow">Pagina principal</p>
+            <h3>Personalizacao do painel</h3>
+          </div>
+          <label>
+            Nome no topo
+            <input id="settingCompany" type="text" maxlength="40">
+          </label>
+          <label>
+            Titulo do topo
+            <input id="settingPanelTitle" type="text" maxlength="50">
+          </label>
+          <label>
+            Titulo do banner
+            <input id="settingBannerTitle" type="text" maxlength="70">
+          </label>
+          <label>
+            Texto do banner
+            <textarea id="settingBannerText" rows="3" maxlength="150"></textarea>
+          </label>
+          <label>
+            Cor principal
+            <input id="settingPrimary" type="color">
+          </label>
+          <label>
+            Cor de destaque
+            <input id="settingAccent" type="color">
+          </label>
+          <label>
+            Logo ou simbolo
+            <input id="settingLogo" type="text" maxlength="3" placeholder="☀">
+          </label>
+          <label>
+            Carregar logo propria
+            <input id="customLogoFile" type="file" accept="image/*">
+          </label>
+          <label>
+            Imagem do banner
+            <select id="settingBannerImage">
+              <option value="assets/banner-eco-park.jpeg">Hotel Eco Park</option>
+              <option value="assets/banner-namorados.jpeg">Dia dos Namorados</option>
+              <option value="assets/banner-contratando.jpeg">Contratando</option>
+            </select>
+          </label>
+          <label>
+            Carregar banner proprio
+            <input id="customBannerFile" type="file" accept="image/*">
+          </label>
+          <p id="settingsStatus" class="status-message"></p>
+          <button type="submit">Aplicar personalizacao</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+  <script src="painel.js"></script>
+</body>
+</html>
